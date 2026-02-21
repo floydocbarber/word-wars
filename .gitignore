@@ -1,0 +1,5 @@
+node_modules/
+*.bak
+glove.6B.50d.txt
+vectors.bin
+vocab.txt

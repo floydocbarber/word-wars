@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'>
+  <rect width='512' height='512' rx='92.16' fill='#0f0f1a'/>
+  <rect x='112.64' y='92.16' width='286.72' height='286.72' rx='25.6' fill='#f0ead6' stroke='#c8b888' stroke-width='2.56'/>
+  <text x='256' y='317.44' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='bold' font-size='204.8' fill='#1a1a2e'>W</text>
+  <text x='358.4' y='143.36' text-anchor='end' font-family='Arial,Helvetica,sans-serif' font-weight='bold' font-size='40.96' fill='#7a6e5e'>4</text>
+  <rect x='153.6' y='399.36' width='204.8' height='17.92' rx='6.144' fill='#00d2d3' opacity='0.8'/>
+</svg>

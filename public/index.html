@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>Word Wars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="landscape-overlay">
+    <div class="rotate-icon">📱</div>
+    <div>Please rotate your device to portrait mode</div>
+  </div>
+  <div id="app">
+    <header id="scoreboard">
+      <div class="player active">
+        <span class="player-name">Player 1</span>
+        <span class="player-score">0</span>
+      </div>
+      <div class="game-title">WORD WARS</div>
+      <div class="player">
+        <span class="player-name">Player 2</span>
+        <span class="player-score">0</span>
+      </div>
+    </header>
+
+    <div id="turn-indicator" class="turn-indicator your-turn">Connecting...</div>
+    <div id="message" class="message" style="display:none"></div>
+
+    <div id="board-container">
+      <div id="board-wrapper">
+        <div id="board"></div>
+      </div>
+      <div id="zoom-indicator" class="zoom-indicator" style="display:none">1.0x</div>
+      <button id="btn-reset-zoom" class="reset-zoom-btn" style="display:none">Reset Zoom</button>
+    </div>
+
+    <div id="exchange-hint" style="display:none">Tap tiles to select, then confirm</div>
+
+    <div id="rack-container">
+      <div id="rack"></div>
+    </div>
+
+    <div id="actions">
+      <div id="score-preview" class="score-preview" style="display:none"></div>
+      <button id="btn-shuffle" class="action-btn secondary">Shuffle</button>
+      <button id="btn-recall" class="action-btn secondary">Recall</button>
+      <button id="btn-play" class="action-btn primary">Play</button>
+      <button id="btn-exchange" class="action-btn secondary">Exchange</button>
+      <button id="btn-pass" class="action-btn secondary">Pass</button>
+    </div>
+
+    <div id="actions-row2">
+      <button id="btn-menu" class="action-btn secondary mute-btn" title="Menu">☰</button>
+      <button id="btn-words" class="action-btn secondary words-toggle-btn">📖 Words</button>
+      <button id="btn-chat" class="action-btn secondary words-toggle-btn">💬 Chat</button>
+      <button id="btn-mute" class="action-btn secondary mute-btn">🔊</button>
+      <div id="tiles-remaining">Tiles: <span id="bag-count">100</span></div>
+    </div>
+
+    <div id="words-panel" class="words-panel" style="display:none">
+      <div class="words-panel-header">
+        <span>Played Words</span>
+        <button id="btn-close-words" class="words-close-btn">✕</button>
+      </div>
+      <div id="words-list" class="words-list"></div>
+    </div>
+
+    <div id="chat-panel" class="chat-panel" style="display:none">
+      <div class="chat-panel-header">
+        <span>Chat</span>
+        <button id="btn-close-chat" class="words-close-btn">✕</button>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" class="chat-input" placeholder="Type a message..." maxlength="200">
+        <button id="chat-send" class="chat-send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/game.js"></script>
+<script>
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("/sw.js").then(reg => {
+    reg.addEventListener("updatefound", () => {
+      const sw = reg.installing;
+      sw.addEventListener("statechange", () => {
+        if (sw.state === "installed" && navigator.serviceWorker.controller) {
+          const banner = document.createElement("div");
+          banner.id = "update-banner";
+          banner.innerHTML = "Update available! <button onclick=\"location.reload()\">Refresh</button>";
+          banner.style.cssText = "position:fixed;bottom:0;left:0;right:0;background:var(--accent,#d4790e);color:#fff;padding:12px;text-align:center;z-index:10000;font-size:0.95rem;";
+          banner.querySelector("button").style.cssText = "margin-left:12px;padding:6px 16px;border:2px solid #fff;border-radius:6px;background:transparent;color:#fff;font-weight:bold;cursor:pointer;";
+          document.body.appendChild(banner);
+        }
+      });
+    });
+  }).catch(()=>{});
+}
+</script>
+</body>
+</html>
